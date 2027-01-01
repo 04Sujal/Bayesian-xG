@@ -46,7 +46,7 @@ The primary modelling sample excludes penalties and own goals.
 Player finishing effects are introduced on the log-odds scale:
 
 ```math
-\operatorname{logit}(p_{ij,t}) = \operatorname{logit}(q_{ij,t}) + \alpha_{j,t}
+\log\left(\frac{p_{ij,t}}{1-p_{ij,t}}\right) = \log\left(\frac{q_{ij,t}}{1-q_{ij,t}}\right) + \alpha_{j,t}
 ```
 
 where:
