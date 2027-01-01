@@ -1,0 +1,3 @@
+baseline_family,selected_model,validation_log_loss
+asa,asa_static_0.10,0.25488540916414154
+own,own_static_0.10,0.27331950693406487

@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+duckdb
+matplotlib
+requests
+scikit-learn
+pyarrow
+pytest
+soccerdatastreamlit
+plotly

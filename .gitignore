@@ -1,0 +1,39 @@
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private configuration
+.env
+.env.*
+.streamlit/secrets.toml
+
+# External datasets and literature
+/data/
+/literature/
+
+# Research outputs: retain selected aggregate summaries only
+!/results/
+/results/*
+!/results/pilot_static_bayes.csv
+!/results/pilot_dynamic_bayes.csv
+!/results/pilot_own_xg.csv
+!/results/pilot_state_space.csv
+!/results/state_space_uncertainty.csv
+!/results/validation_results.csv
+!/results/validation_annual_results.csv
+!/results/validation_selected_models.csv
+!/results/final_holdout_results.csv
+!/results/final_holdout_annual.csv
+!/results/final_holdout_uncertainty.csv
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
