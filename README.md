@@ -19,8 +19,7 @@ and dynamic latent state-space models.
 
 ## Dataset
 
-American Soccer Analysis — Major League Soccer regular-season
-shot data, 2013–2025.
+Major League Soccer regular-season shot data from American Soccer Analysis, covering 2013 to 2025.
 
 | Statistic | Value |
 |---|---:|
@@ -46,27 +45,17 @@ The primary modelling sample excludes penalties and own goals.
 
 Player finishing effects are introduced on the log-odds scale:
 
-$$
-\operatorname{logit}(p_{ij,t})
-=
-\operatorname{logit}(xG_{ij,t})
-+
-\alpha_{j,t}
-$$
+```math
+\operatorname{logit}(p_{ij,t}) = \operatorname{logit}(q_{ij,t}) + \alpha_{j,t}
+```
 
-The static player effect is regularized through a Gaussian
-population prior.
+where:
 
-The sequential model uses Gaussian assumed-density filtering
-and Gauss–Hermite quadrature to approximate posterior
-distributions and posterior predictive probabilities.
+- $p_{ij,t}$ is the adjusted scoring probability.
+- $q_{ij,t}$ is the underlying xG probability.
+- $\alpha_{j,t}$ is the player-specific finishing effect.
 
-Dynamic extensions include:
-
-- Exponentially discounted historical likelihoods.
-- Mean-reverting latent finishing form.
-- A two-component model separating persistent finishing ability
-  from temporary form.
+The static player effect is regularized through a Gaussian population prior.
 
 ### Evaluation framework
 
@@ -185,20 +174,55 @@ Bayesian-xG/
 
 ## Reproducibility
 
-Python dependencies are recorded in `requirements.txt` and
-`requirements-lock.txt`.
+### Environment setup
 
-The original shot data and large intermediate prediction files
-are not distributed through this repository.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-Data acquisition and modelling scripts are provided under
-`src/`.
+Exact package versions are recorded in `requirements-lock.txt`.
 
-Run the data acquisition and validation stages before executing
-the modelling pipeline.
+### Data acquisition and validation
 
-The complete reproduction procedure will be documented in the
-project's technical notes.
+```bash
+python src/audit_asa_coverage.py
+python src/download_asa_shots.py
+python src/validate_asa.py
+python src/audit_score_mismatches.py
+python src/reconcile_asa.py
+```
+
+### Model development
+
+```bash
+python src/explore_finishing.py
+python src/pilot_static_bayes.py
+python src/pilot_dynamic_bayes.py
+python src/pilot_own_xg.py
+python src/pilot_state_space.py
+python src/evaluate_uncertainty.py
+```
+
+### Validation and final evaluation
+
+```bash
+python src/validate_models.py
+python src/final_holdout.py
+```
+
+### Launch the dashboard
+
+```bash
+streamlit run dashboard.py
+```
+
+Raw datasets and large intermediate prediction files are excluded
+from version control and generated locally by the research pipeline.
+
+Historical API revisions may affect exact dataset replication.
+The regression tests correspond to the original research snapshot.
 
 ## Testing
 
